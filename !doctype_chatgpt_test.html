@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WBT: EU AI Act – Grundlagen</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#111a33;
+      --card:#0f1730;
+      --text:#e9eefc;
+      --muted:#b9c4e6;
+      --line:rgba(255,255,255,.10);
+      --accent:#7aa2ff;
+      --good:#55d39a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 20% 10%, rgba(122,162,255,.18), transparent 55%),
+                  radial-gradient(900px 700px at 80% 60%, rgba(85,211,154,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background: rgba(17,26,51,.72);
+      backdrop-filter: blur(8px);
+      position:sticky;
+      top:0;
+      z-index:5;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      padding:4px 8px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .top-actions{
+      display:flex; gap:8px; align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    button, .btn{
+      cursor:pointer;
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:600;
+      transition: transform .04s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    button:hover{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); }
+    button:active{ transform: translateY(1px); }
+    button[disabled]{ opacity:.45; cursor:not-allowed; }
+
+    .progress-wrap{
+      display:flex; align-items:center; gap:10px;
+      min-width:260px;
+    }
+    .progress{
+      flex:1;
+      height:10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(122,162,255,.95), rgba(85,211,154,.95));
+      transition: width .25s ease;
+    }
+    .progress-label{
+      font-size:12px;
+      color:var(--muted);
+      min-width:78px;
+      text-align:right;
+    }
+
+    main{
+      padding:18px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .stage{
+      width:min(980px, 100%);
+      display:grid;
+      gap:14px;
+    }
+    .slide{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background: rgba(17,26,51,.55);
+      backdrop-filter: blur(6px);
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .slide h1{margin:0 0 8px 0; font-size:26px;}
+    .slide h2{margin:0 0 10px 0; font-size:20px; color:var(--text);}
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      margin-bottom:12px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background: rgba(0,0,0,.18);
+    }
+    .card.full{ grid-column: 1 / -1; }
+    .card h3{ margin:0 0 8px 0; font-size:16px; }
+    .card p, .card li{ color:var(--muted); line-height:1.5; }
+    ul{ margin:8px 0 0 20px; padding:0; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .chip strong{ color:var(--text); }
+    .callout{
+      border-left:4px solid var(--accent);
+      padding:10px 12px;
+      background: rgba(122,162,255,.10);
+      border-radius:12px;
+      color:var(--text);
+    }
+
+    .quiz{
+      display:grid;
+      gap:10px;
+    }
+    .q-title{ font-weight:800; margin-bottom:6px; }
+    .options{ display:grid; gap:8px; }
+    .opt{
+      display:flex; gap:10px; align-items:flex-start;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.04);
+    }
+    .opt input{ margin-top:3px; }
+    .feedback{
+      border-radius:14px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.20);
+      color:var(--muted);
+    }
+    .feedback.good{ border-color: rgba(85,211,154,.35); background: rgba(85,211,154,.10); color: var(--text); }
+    .feedback.bad{ border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.10); color: var(--text); }
+
+    footer{
+      padding:14px 16px;
+      border-top:1px solid var(--line);
+      background: rgba(17,26,51,.72);
+      backdrop-filter: blur(8px);
+      display:flex;
+      justify-content:center;
+    }
+    .nav{
+      width:min(980px, 100%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .nav-left, .nav-right{
+      display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      padding:6px 10px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:12px;
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.60);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:10;
+    }
+    .modal{
+      width:min(860px, 100%);
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.92);
+      backdrop-filter: blur(10px);
+      padding:16px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+    .modal h3{ margin:0 0 10px 0; }
+    .modal .close{
+      float:right;
+    }
+    .small{ font-size:12px; color:var(--muted); }
+
+    @media (max-width:720px){
+      .card{ grid-column: 1 / -1; }
+      .progress-wrap{ min-width: 180px; }
+      .slide h1{ font-size:22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span style="font-size:18px">🛡️</span>
+      <span>WBT: EU AI Act – Grundlagen</span>
+      <span class="badge" id="moduleBadge">v1.0</span>
+    </div>
+
+    <div class="top-actions">
+      <div class="progress-wrap">
+        <div class="progress" aria-label="Fortschritt"><div id="progressBar"></div></div>
+        <div class="progress-label" id="progressLabel">0%</div>
+      </div>
+      <button id="btnGlossary" title="Glossar öffnen">Glossar</button>
+      <button id="btnRules" title="7 goldene Regeln">7 Regeln</button>
+      <button id="btnReset" title="Fortschritt zurücksetzen">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <section class="slide" id="slide"></section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="nav">
+      <div class="nav-left">
+        <button id="btnPrev">◀ Zurück</button>
+        <button id="btnNext">Weiter ▶</button>
+        <span class="hint" id="slideHint">Tipp: Nutze „Glossar“ bei Begriffen.</span>
+      </div>
+      <div class="nav-right">
+        <span class="small" id="legalNote">Hinweis: Trainingsdemo, ersetzt keine Rechtsberatung.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <button class="close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/** =========================
+ *  Content (Slides + Quiz)
+ *  ========================= */
+const MODULE = {
+  version: "v1.0",
+  title: "EU AI Act – Grundlagen für Mitarbeitende",
+  glossary: [
+    { term: "KI (künstliche Intelligenz)", def: "Software, die Muster in Daten erkennt und daraus Vorhersagen, Entscheidungen oder Inhalte ableitet/erzeugt." },
+    { term: "Risikobasiert", def: "Regeln werden strenger, je höher das potenzielle Risiko für Menschen, Sicherheit und Rechte ist." },
+    { term: "Provider", def: "Stellt ein KI-System bereit (entwickelt/vertreibt). In Unternehmen oft: Tool-Anbieter." },
+    { term: "Deployer", def: "Setzt ein KI-System ein (z. B. ein Unternehmen, das ein Tool nutzt oder integriert)." },
+    { term: "Transparenzpflicht", def: "In bestimmten Fällen muss erkennbar sein, dass KI im Spiel ist (z. B. Chatbot-Hinweis)." },
+    { term: "Hochrisiko", def: "KI in sensiblen Bereichen/Anwendungen mit erhöhten Pflichten (Qualität, Dokumentation, Aufsicht etc.)." }
+  ],
+  goldenRules: [
+    "Keine sensiblen Daten in frei zugängliche KI-Tools eingeben.",
+    "Nur freigegebene Tools/Accounts nutzen (Policy beachten).",
+    "Kennzeichnung/Transparenz beachten (z. B. Chatbot, KI-Inhalte).",
+    "Nicht blind übernehmen: Ergebnisse prüfen und plausibilisieren.",
+    "Bias & Fehler einkalkulieren: kritisch bleiben, Gegencheck.",
+    "Urheberrecht/Quellen & interne Vertraulichkeit beachten.",
+    "Unsicher? Vorfall? → melden (Compliance/Datenschutz/IT/Legal)."
+  ],
+  slides: [
+    {
+      id: "title",
+      type: "content",
+      title: "EU AI Act – KI sicher & verantwortungsvoll nutzen",
+      subtitle: "Grundlagen für Mitarbeitende ohne KI-Vorkenntnisse",
+      blocks: [
+        { kind:"callout", text:"Ziel: Du weißt nach diesem Training, was du im Arbeitsalltag mit KI darfst, was du transparent machen musst – und wann du etwas melden solltest." },
+        { kind:"chips", items:[
+          {label:"Dauer", value:"ca. 25–40 Min"},
+          {label:"Format", value:"Self-paced"},
+          {label:"Abschluss", value:"Quiz + Ergebnis"}
+        ]},
+        { kind:"meta", text:"Hinweis: Dieses WBT ist eine praxisnahe Einführung und ersetzt keine Rechtsberatung. Unternehmensinterne Policies gehen vor."}
+      ]
+    },
+
+    {
+      id: "why",
+      type: "content",
+      title: "Warum gibt es den EU AI Act?",
+      blocks: [
+        { kind:"grid", cards:[
+          { title:"1) Vertrauen schaffen", text:"KI soll nutzbar sein – aber so, dass Menschen ihr vertrauen können." },
+          { title:"2) Risiken reduzieren", text:"Bestimmte KI-Einsätze können Grundrechte, Sicherheit oder Fairness gefährden." },
+          { title:"3) Klare Pflichten", text:"Je nach Risiko gelten Transparenz-, Prüf- und Dokumentationspflichten." },
+          { title:"Was heißt das für dich?", text:"Du brauchst keine Gesetzestexte – aber du musst im Alltag richtig handeln: Daten schützen, Tools freigegeben nutzen, transparent sein, melden wenn unsicher." }
+        ]},
+        { kind:"callout", text:"Merksatz: Nicht KI ist das Problem – sondern riskanter oder intransparenter Einsatz." }
+      ]
+    },
+
+    {
+      id: "ai60",
+      type: "content",
+      title: "KI in 60 Sekunden",
+      blocks: [
+        { kind:"grid", cards:[
+          { title:"Was macht KI?", text:"Sie erkennt Muster in Daten und erzeugt Vorhersagen, Entscheidungen oder Inhalte (Text/Bild/Audio)." },
+          { title:"Typische Beispiele", text:"Chatbots, Übersetzer, Empfehlungssysteme, Betrugserkennung, Textzusammenfassungen." },
+          { title:"Wichtig für den Job", text:"KI kann überzeugend klingen und trotzdem falsch sein. Verantwortung bleibt beim Menschen." },
+          { title:"Mini-Check", text:"Wenn du KI nutzt: Was sind die Daten? Wofür wird das Ergebnis verwendet? Wer prüft es?" }
+        ]}
+      ]
+    },
+
+    {
+      id: "riskModel",
+      type: "interaction-sort",
+      title: "Risikomodell: Ordne Beispiele zu",
+      prompt: "Ziehe jedes Beispiel in die passendste Kategorie.",
+      categories: [
+        { key:"prohibited", label:"Verboten", hint:"No-Go / Unacceptable risk" },
+        { key:"highrisk", label:"Hochrisiko", hint:"Strenge Pflichten" },
+        { key:"transparency", label:"Transparenzpflichtig", hint:"Kennzeichnung nötig" },
+        { key:"low", label:"Geringes Risiko", hint:"Good practice" }
+      ],
+      items: [
+        { id:"i1", text:"Chatbot beantwortet Kundenfragen", answer:"transparency", why:"Menschen sollen erkennen, dass sie mit einem System interagieren." },
+        { id:"i2", text:"KI sortiert Bewerbungen vor", answer:"highrisk", why:"HR/Employment-Kontext kann hochsensibel sein – in der Praxis typischer Kandidat für hohe Anforderungen." },
+        { id:"i3", text:"KI erstellt unbemerkt manipulative Inhalte, um Verhalten zu beeinflussen", answer:"prohibited", why:"Manipulative/ausnutzende Praktiken sind ein klassischer No-Go-Bereich." },
+        { id:"i4", text:"KI fasst ein internes Meeting zusammen (ohne personenbezogene Sensitivdaten)", answer:"low", why:"Typischer Produktivitäts-Use-Case – trotzdem Regeln zu Daten & Freigabe beachten." }
+      ]
+    },
+
+    {
+      id: "prohibited",
+      type: "content",
+      title: "Verbotene Praktiken: sichere No-Go-Signale",
+      blocks: [
+        { kind:"callout", text:"Wenn du so etwas siehst oder beauftragen sollst: STOPP → melden."},
+        { kind:"grid", cards:[
+          { title:"Manipulation & Ausnutzung", text:"KI, die Menschen unbemerkt beeinflusst oder Schwächen ausnutzt, ist ein großes Warnsignal." },
+          { title:"Emotionserkennung im Job/Schule", text:"Emotionen aus Gesicht/ Stimme im Arbeits- oder Bildungskontext zu „messen“ ist hochproblematisch (Ausnahmen möglich, aber nicht Alltag!)." },
+          { title:"Gesichts-Datenbanken durch Scraping", text:"Massensammeln von Gesichtsbildern aus Internet/CCTV ist ein No-Go-Bereich." },
+          { title:"Biometrische Kategorisierung sensibler Merkmale", text:"KI, die aus biometrischen Daten sensible Eigenschaften ableiten soll, ist extrem riskant." }
+        ]},
+        { kind:"meta", text:"Praxisregel: Wenn ein Use-Case nach Überwachung, Manipulation oder „Menschen klassifizieren“ klingt → sofort eskalieren." }
+      ]
+    },
+
+    {
+      id: "transparency",
+      type: "quiz",
+      title: "Transparenz: Was ist die beste Chatbot-Begrüßung?",
+      questions: [
+        {
+          q: "Du setzt einen Chatbot im Kundenservice ein. Welche Begrüßung ist am passendsten?",
+          options: [
+            { t:"Hi, ich bin Lisa aus dem Support – wie kann ich helfen?", correct:false, why:"Täuscht einen Menschen vor. Transparenz fehlt." },
+            { t:"Hallo! Ich bin ein automatisierter Assistent. Ich helfe dir gerne – bei komplexen Fällen hole ich ein Teammitglied dazu.", correct:true, why:"Transparent + zeigt menschliche Eskalation." },
+            { t:"Willkommen! Bitte gib alle Kundendaten ein, damit ich alles prüfen kann.", correct:false, why:"Aufforderung zu sensiblen Daten ohne Kontext/Freigabe ist riskant." }
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "highrisk",
+      type: "content",
+      title: "Hochrisiko: Was bedeutet das (für dich als Mitarbeitende:r)?",
+      blocks: [
+        { kind:"grid", cards:[
+          { title:"Worum geht’s?", text:"Bestimmte KI-Einsätze in sensiblen Bereichen können großen Schaden anrichten (z. B. unfair, unsicher, diskriminierend)." },
+          { title:"Was ist typisch anders?", text:"Mehr Prüfungen, Dokumentation, Freigaben. Oft: nur durch definierte Prozesse nutzbar." },
+          { title:"Was du im Alltag merkst", text:"„Dieses Tool ist freigegeben / nicht freigegeben“, „Bitte Formular/Checkliste“, „Human-in-the-loop“." },
+          { title:"Dein Beitrag", text:"Nutze nur freigegebene Wege, liefere korrekte Informationen, dokumentiere Entscheidungen – und melde Auffälligkeiten." }
+        ]},
+        { kind:"callout", text:"Merksatz: Hochrisiko heißt nicht „verboten“ – aber „streng kontrolliert“." }
+      ]
+    },
+
+    {
+      id: "rules",
+      type: "interaction-scenario",
+      title: "Szenario: „Ich will schnell Text generieren…“",
+      prompt: "Du willst einen Text mit KI erstellen. Klicke dich durch die 3 Entscheidungen.",
+      steps: [
+        {
+          title:"Schritt 1: Welche Daten stecken drin?",
+          choices:[
+            { t:"Allgemeine Infos, keine sensiblen Inhalte", next:1, score:1, feedback:"Gut. Trotzdem: Tool-Freigabe prüfen." },
+            { t:"Kundendaten / Gesundheitsdaten / HR-Daten", next:99, score:0, feedback:"Stopp. Sensible Daten nicht in ungeprüfte Tools. Melde/kläre Freigaben." },
+          ]
+        },
+        {
+          title:"Schritt 2: Ist das Tool freigegeben?",
+          choices:[
+            { t:"Ja (unternehmensfreigegeben)", next:2, score:1, feedback:"Gut. Nutze den freigegebenen Account/Workspace." },
+            { t:"Nein / ich bin nicht sicher", next:99, score:0, feedback:"Stopp. Erst klären (IT/Compliance/Datenschutz). Alternative: freigegebenes Tool nutzen." },
+          ]
+        },
+        {
+          title:"Schritt 3: Muss ich transparent sein?",
+          choices:[
+            { t:"Ja, wenn Menschen sonst denken, es wäre „menschlich“ oder „original“", next:100, score:1, feedback:"Richtig. Transparenz schützt Vertrauen." },
+            { t:"Nein, das muss niemand wissen", next:100, score:0, feedback:"Nicht optimal. In vielen Situationen ist Kennzeichnung/Transparenz die sichere Praxis." },
+          ]
+        }
+      ],
+      endings: {
+        99: { title:"Ergebnis: Bitte eskalieren", text:"Du bist an einem Punkt, an dem du nicht weitermachen solltest. Nutze den Meldeweg/kläre Freigaben." },
+        100:{ title:"Ergebnis: Gute Vorgehensweise", text:"Du hast die wichtigen Checks angewendet: Daten → Tool-Freigabe → Transparenz." }
+      }
+    },
+
+    {
+      id: "fines",
+      type: "content",
+      title: "Warum das ernst ist: Konsequenzen (kurz & klar)",
+      blocks: [
+        { kind:"grid", cards:[
+          { title:"Finanziell", text:"Bei schweren Verstößen können sehr hohe Bußgelder möglich sein (je nach Verstoßkategorie).", tone:"warn" },
+          { title:"Reputation", text:"Intransparente oder unfair wirkende KI schadet Vertrauen – intern & extern." },
+          { title:"Operativ", text:"Tools können gesperrt werden, Projekte verzögern sich, Nacharbeit kostet Zeit." },
+          { title:"Was du tun kannst", text:"Regeln einhalten, dokumentieren, prüfen, melden. Das ist der beste Schutz." }
+        ]},
+        { kind:"callout", text:"Merksatz: Compliance ist kein Bremsklotz – sie verhindert, dass wir später „gegen die Wand fahren“." }
+      ]
+    },
+
+    {
+      id: "finalQuiz",
+      type: "final-quiz",
+      title: "Abschlussquiz",
+      intro: "Beantworte 7 Fragen. Ab 5/7 gilt: bestanden.",
+      passScore: 5,
+      questions: [
+        {
+          q:"Was ist der Kern des EU AI Act in einem Satz?",
+          options:[
+            {t:"Er verbietet jede Nutzung von KI im Unternehmen.", correct:false, why:"Nein. Es geht um risikobasierte Regeln."},
+            {t:"Er regelt KI risikobasiert: je höher das Risiko, desto strenger die Pflichten.", correct:true, why:"Genau."},
+            {t:"Er gilt nur für Tech-Konzerne außerhalb der EU.", correct:false, why:"Nein, er betrifft viele Rollen/Anwendungen."}
+          ]
+        },
+        {
+          q:"Welche Eingabe ist am riskantesten in ein frei verfügbares KI-Tool?",
+          options:[
+            {t:"Allgemeine Formulierungsideen ohne Personenbezug", correct:false, why:"Eher unkritisch (trotzdem Policy beachten)."},
+            {t:"Kundendaten/HR-Daten/Gesundheitsdaten", correct:true, why:"Sensible Daten → Stopp & Freigabe klären."},
+            {t:"Eine neutrale Produktbeschreibung", correct:false, why:"Meist unkritisch – je nach Kontext."}
+          ]
+        },
+        {
+          q:"Wann ist Transparenz besonders wichtig?",
+          options:[
+            {t:"Wenn Menschen sonst denken, sie interagieren mit einem Menschen oder Inhalte seien rein menschlich erstellt.", correct:true, why:"Transparenz schützt Vertrauen."},
+            {t:"Nur wenn man dafür bezahlt wird.", correct:false, why:"Falsch."},
+            {t:"Nie – Transparenz ist optional.", correct:false, why:"Falsch."}
+          ]
+        },
+        {
+          q:"Was ist die beste erste Reaktion, wenn du unsicher bist, ob ein KI-Use-Case erlaubt ist?",
+          options:[
+            {t:"Einfach ausprobieren – merkt schon keiner.", correct:false, why:"Riskant und nicht compliant."},
+            {t:"Melde/kläre über den vorgesehenen Weg (Compliance/Datenschutz/IT/Legal).", correct:true, why:"Genau so."},
+            {t:"Den Use-Case sofort öffentlich posten und fragen.", correct:false, why:"Vertraulichkeit beachten."}
+          ]
+        },
+        {
+          q:"Welche Aussage stimmt am ehesten?",
+          options:[
+            {t:"KI-Ergebnisse sind immer korrekt, weil sie datenbasiert sind.", correct:false, why:"KI kann halluzinieren/biased sein."},
+            {t:"Menschen bleiben verantwortlich und müssen Ergebnisse prüfen.", correct:true, why:"Genau."},
+            {t:"Wenn KI etwas schreibt, darf man es immer 1:1 übernehmen.", correct:false, why:"Nicht ohne Prüfung & Rechtecheck."}
+          ]
+        },
+        {
+          q:"Welche Regel passt am besten als Merksatz?",
+          options:[
+            {t:"Sensible Daten → Stopp & klären.", correct:true, why:"Top-Regel."},
+            {t:"Je geheimer, desto besser.", correct:false, why:"Nicht sinnvoll."},
+            {t:"Immer die schnellste Lösung nehmen.", correct:false, why:"Schnell kann teuer werden."}
+          ]
+        },
+        {
+          q:"Was ist ein guter Indikator für „hochrisiko-nah“ im Alltag?",
+          options:[
+            {t:"KI nur für Rechtschreibprüfung ohne Datenbezug.", correct:false, why:"Meist eher niedriges Risiko."},
+            {t:"KI beeinflusst Entscheidungen über Menschen (z. B. Bewerbungen, Zugang, Bewertung).", correct:true, why:"Das ist typischerweise sensibler."},
+            {t:"KI macht einen lustigen Slogan ohne Kontext.", correct:false, why:"Eher unkritisch (trotzdem Policy beachten)."}
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "done",
+      type: "completion",
+      title: "Geschafft 🎉",
+      blocks: [
+        { kind:"callout", text:"Du hast die Grundlagen. Nächster Schritt: Nutze im Alltag die 7 Regeln + den Meldeweg deines Unternehmens." },
+        { kind:"meta", text:"Tipp: Du kannst dieses Training leicht an eure Policy anpassen (z. B. freigegebene Tools, Ansprechpartner, Meldeformular-Link)." }
+      ]
+    }
+  ]
+};
+
+/** =========================
+ *  App State
+ *  ========================= */
+const $ = (sel)=>document.querySelector(sel);
+const slideEl = $("#slide");
+const progressBar = $("#progressBar");
+const progressLabel = $("#progressLabel");
+const btnPrev = $("#btnPrev");
+const btnNext = $("#btnNext");
+const btnGlossary = $("#btnGlossary");
+const btnRules = $("#btnRules");
+const btnReset = $("#btnReset");
+const badge = $("#moduleBadge");
+badge.textContent = MODULE.version;
+
+const modalBackdrop = $("#modalBackdrop");
+const modalContent = $("#modalContent");
+const modalClose = $("#modalClose");
+
+const STORAGE_KEY = "wbt_eu_ai_act_progress_v1";
+
+let state = loadState() || {
+  idx: 0,
+  answered: {},     // slideId -> { ... }
+  finalQuiz: { done:false, score:0, total:0 },
+};
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function loadState(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+  }catch(e){ return null; }
+}
+function resetState(){
+  state = { idx:0, answered:{}, finalQuiz:{done:false, score:0, total:0} };
+  saveState();
+  render();
+}
+
+/** =========================
+ *  Modal helpers
+ *  ========================= */
+function openModal(html){
+  modalContent.innerHTML = html;
+  modalBackdrop.style.display = "flex";
+  modalBackdrop.setAttribute("aria-hidden","false");
+}
+function closeModal(){
+  modalBackdrop.style.display = "none";
+  modalBackdrop.setAttribute("aria-hidden","true");
+}
+modalBackdrop.addEventListener("click", (e)=>{
+  if(e.target === modalBackdrop) closeModal();
+});
+modalClose.addEventListener("click", closeModal);
+
+/** =========================
+ *  Rendering
+ *  ========================= */
+function setProgress(){
+  const total = MODULE.slides.length;
+  const pct = Math.round(((state.idx+1)/total)*100);
+  progressBar.style.width = pct + "%";
+  progressLabel.textContent = pct + "%";
+}
+
+function canGoNext(){
+  const s = MODULE.slides[state.idx];
+  if(!s) return false;
+  // Require completion for interactive slides:
+  if(s.type === "interaction-sort"){
+    return !!state.answered[s.id]?.done;
+  }
+  if(s.type === "quiz"){
+    return !!state.answered[s.id]?.done;
+  }
+  if(s.type === "interaction-scenario"){
+    return !!state.answered[s.id]?.done;
+  }
+  if(s.type === "final-quiz"){
+    return !!state.answered[s.id]?.done;
+  }
+  return true;
+}
+
+function render(){
+  setProgress();
+  const s = MODULE.slides[state.idx];
+  btnPrev.disabled = state.idx === 0;
+  btnNext.disabled = state.idx === MODULE.slides.length-1 ? true : !canGoNext();
+
+  slideEl.innerHTML = "";
+  const header = document.createElement("div");
+
+  const h1 = document.createElement("h1");
+  h1.textContent = s.title || "Slide";
+  header.appendChild(h1);
+
+  if(s.subtitle){
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = s.subtitle;
+    header.appendChild(meta);
+  }
+  slideEl.appendChild(header);
+
+  if(s.type === "content"){
+    renderContent(s);
+  } else if(s.type === "interaction-sort"){
+    renderSort(s);
+  } else if(s.type === "quiz"){
+    renderQuiz(s, false);
+  } else if(s.type === "interaction-scenario"){
+    renderScenario(s);
+  } else if(s.type === "final-quiz"){
+    renderQuiz(s, true);
+  } else if(s.type === "completion"){
+    renderContent(s);
+    btnNext.disabled = true;
+  } else {
+    const p = document.createElement("p");
+    p.textContent = "Unbekannter Slide-Typ.";
+    slideEl.appendChild(p);
+  }
+}
+
+function renderContent(s){
+  (s.blocks || []).forEach(b=>{
+    if(b.kind === "meta"){
+      const div = document.createElement("div");
+      div.className = "meta";
+      div.textContent = b.text;
+      slideEl.appendChild(div);
+    }
+    if(b.kind === "callout"){
+      const div = document.createElement("div");
+      div.className = "callout";
+      div.textContent = b.text;
+      slideEl.appendChild(div);
+    }
+    if(b.kind === "chips"){
+      const wrap = document.createElement("div");
+      wrap.className = "chips";
+      b.items.forEach(it=>{
+        const c = document.createElement("div");
+        c.className = "chip";
+        c.innerHTML = `<strong>${escapeHtml(it.label)}:</strong> ${escapeHtml(it.value)}`;
+        wrap.appendChild(c);
+      });
+      slideEl.appendChild(wrap);
+    }
+    if(b.kind === "grid"){
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      (b.cards || []).forEach(card=>{
+        const c = document.createElement("div");
+        c.className = "card";
+        c.innerHTML = `<h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.text)}</p>`;
+        grid.appendChild(c);
+      });
+      slideEl.appendChild(grid);
+    }
+  });
+}
+
+function renderSort(s){
+  const answered = state.answered[s.id] || { picks:{}, done:false };
+  const prompt = document.createElement("div");
+  prompt.className = "meta";
+  prompt.textContent = s.prompt || "";
+  slideEl.appendChild(prompt);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  slideEl.appendChild(grid);
+
+  const itemsCard = document.createElement("div");
+  itemsCard.className = "card full";
+  itemsCard.innerHTML = `<h3>Beispiele</h3><p>Wähle pro Beispiel eine Kategorie.</p>`;
+  const list = document.createElement("div");
+  list.className = "quiz";
+  s.items.forEach(it=>{
+    const row = document.createElement("div");
+    row.className = "opt";
+    const sel = document.createElement("select");
+    sel.style.marginLeft = "auto";
+    sel.style.minWidth = "220px";
+    sel.style.borderRadius = "10px";
+    sel.style.padding = "8px";
+    sel.style.background = "rgba(255,255,255,.06)";
+    sel.style.color = "var(--text)";
+    sel.style.border = "1px solid var(--line)";
+    sel.innerHTML = `<option value="">– Kategorie wählen –</option>` +
+      s.categories.map(c=>`<option value="${c.key}">${escapeHtml(c.label)}</option>`).join("");
+    sel.value = answered.picks[it.id] || "";
+    sel.addEventListener("change", ()=>{
+      answered.picks[it.id] = sel.value;
+      state.answered[s.id] = answered;
+      saveState();
+      btnNext.disabled = !canGoNext();
+    });
+
+    const left = document.createElement("div");
+    left.innerHTML = `<div class="q-title">${escapeHtml(it.text)}</div>
+                      <div class="small">${escapeHtml(it.why)}</div>`;
+    row.appendChild(left);
+    row.appendChild(sel);
+    list.appendChild(row);
+  });
+  itemsCard.appendChild(list);
+
+  const checkBtn = document.createElement("button");
+  checkBtn.textContent = "Auswerten";
+  checkBtn.style.marginTop = "10px";
+  checkBtn.addEventListener("click", ()=>{
+    const missing = s.items.filter(it=>!answered.picks[it.id]);
+    if(missing.length){
+      openModal(`<h3>Fast 👍</h3><p>Bitte wähle noch Kategorien für: <b>${missing.map(m=>escapeHtml(m.text)).join(", ")}</b></p>`);
+      return;
+    }
+    let correct = 0;
+    const lines = s.items.map(it=>{
+      const ok = answered.picks[it.id] === it.answer;
+      if(ok) correct++;
+      const catLabel = s.categories.find(c=>c.key===it.answer)?.label || it.answer;
+      return `<li>${escapeHtml(it.text)} → <b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'richtig':'nicht ganz'}</b>
+              <span class="small">(Empfohlen: ${escapeHtml(catLabel)})</span><br/>
+              <span class="small">${escapeHtml(it.why)}</span></li>`;
+    }).join("");
+
+    answered.done = true;
+    answered.correct = correct;
+    answered.total = s.items.length;
+    state.answered[s.id] = answered;
+    saveState();
+    btnNext.disabled = !canGoNext();
+
+    openModal(`<h3>Auswertung</h3>
+      <p>Richtig: <b>${correct}/${s.items.length}</b></p>
+      <ul>${lines}</ul>
+      <p class="small">Hinweis: In echten Projekten entscheidet euer Compliance/Legal-Rahmen – diese Übung ist eine Orientierung.</p>`);
+  });
+
+  itemsCard.appendChild(checkBtn);
+  grid.appendChild(itemsCard);
+
+  const legend = document.createElement("div");
+  legend.className = "card full";
+  legend.innerHTML = `<h3>Kategorien (Merkhilfe)</h3>` +
+    `<ul>` + s.categories.map(c=>`<li><b>${escapeHtml(c.label)}:</b> <span class="small">${escapeHtml(c.hint||"")}</span></li>`).join("") + `</ul>`;
+  grid.appendChild(legend);
+}
+
+function renderQuiz(s, isFinal){
+  const answered = state.answered[s.id] || { done:false, picks:{}, score:0 };
+  if(isFinal && s.intro){
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = s.intro;
+    slideEl.appendChild(meta);
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "quiz";
+  slideEl.appendChild(wrap);
+
+  (s.questions || []).forEach((qObj, qIdx)=>{
+    const card = document.createElement("div");
+    card.className = "card full";
+    card.innerHTML = `<div class="q-title">${qIdx+1}. ${escapeHtml(qObj.q)}</div>`;
+    const options = document.createElement("div");
+    options.className = "options";
+
+    qObj.options.forEach((opt, optIdx)=>{
+      const id = `${s.id}_${qIdx}_${optIdx}`;
+      const row = document.createElement("label");
+      row.className = "opt";
+      row.innerHTML = `
+        <input type="radio" name="${s.id}_q${qIdx}" value="${optIdx}" ${answered.picks[qIdx]==optIdx?'checked':''}>
+        <div>
+          <div><b>${escapeHtml(opt.t)}</b></div>
+          ${answered.done ? `<div class="small">${escapeHtml(opt.why || "")}</div>` : ``}
+        </div>
+      `;
+      row.querySelector("input").addEventListener("change", ()=>{
+        answered.picks[qIdx] = optIdx;
+        state.answered[s.id] = answered;
+        saveState();
+        btnNext.disabled = !canGoNext();
+      });
+      options.appendChild(row);
+    });
+
+    card.appendChild(options);
+
+    if(answered.done){
+      const chosen = qObj.options[answered.picks[qIdx]];
+      const ok = !!chosen?.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "good" : "bad");
+      fb.innerHTML = ok
+        ? `✅ Richtig. ${escapeHtml(chosen.why || "")}`
+        : `❌ Nicht ganz. ${escapeHtml(chosen?.why || "Bitte nochmals prüfen.")}`;
+      card.appendChild(fb);
+    }
+
+    wrap.appendChild(card);
+  });
+
+  const actionRow = document.createElement("div");
+  actionRow.style.display = "flex";
+  actionRow.style.gap = "10px";
+  actionRow.style.flexWrap = "wrap";
+  actionRow.style.marginTop = "10px";
+
+  const btn = document.createElement("button");
+  btn.textContent = answered.done ? "Ergebnis ansehen" : "Auswerten";
+  btn.addEventListener("click", ()=>{
+    // ensure all answered
+    const totalQ = (s.questions || []).length;
+    const missing = [];
+    for(let i=0;i<totalQ;i++){
+      if(answered.picks[i] === undefined) missing.push(i+1);
+    }
+    if(missing.length){
+      openModal(`<h3>Noch nicht ganz</h3><p>Bitte beantworte noch Frage(n): <b>${missing.join(", ")}</b></p>`);
+      return;
+    }
+    // score
+    let score = 0;
+    (s.questions || []).forEach((qObj, qIdx)=>{
+      const chosen = qObj.options[answered.picks[qIdx]];
+      if(chosen && chosen.correct) score++;
+    });
+    answered.done = true;
+    answered.score = score;
+    answered.total = totalQ;
+    state.answered[s.id] = answered;
+
+    if(isFinal){
+      state.finalQuiz.done = true;
+      state.finalQuiz.score = score;
+      state.finalQuiz.total = totalQ;
+    }
+
+    saveState();
+    btnNext.disabled = !canGoNext();
+
+    const passed = isFinal ? (score >= (s.passScore || 0)) : true;
+    openModal(`<h3>${isFinal ? "Abschlussquiz" : "Auswertung"}</h3>
+      <p>Score: <b>${score}/${totalQ}</b> ${isFinal ? (passed ? `<span style="color:var(--good)"><b>– bestanden</b></span>` : `<span style="color:var(--bad)"><b>– noch nicht bestanden</b></span>`) : ""}</p>
+      ${isFinal ? `<p class="small">Bestehensgrenze: ${s.passScore}/${totalQ}. Du kannst Antworten ändern und erneut auswerten.</p>` : ""}
+      ${isFinal && passed ? `<p><button class="btn" onclick="window.print()">🖨️ Ergebnis drucken (als Nachweis)</button></p>` : ""}
+    `);
+  });
+
+  const btnClear = document.createElement("button");
+  btnClear.textContent = "Antworten zurücksetzen";
+  btnClear.addEventListener("click", ()=>{
+    state.answered[s.id] = { done:false, picks:{}, score:0 };
+    saveState();
+    render();
+  });
+
+  actionRow.appendChild(btn);
+  actionRow.appendChild(btnClear);
+  slideEl.appendChild(actionRow);
+}
+
+function renderScenario(s){
+  const answered = state.answered[s.id] || { done:false, path:[], score:0, end:null };
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = s.prompt || "";
+  slideEl.appendChild(meta);
+
+  const card = document.createElement("div");
+  card.className = "card full";
+  slideEl.appendChild(card);
+
+  let currentStepIndex = answered.path.length ? answered.path[answered.path.length-1].nextStep : 0;
+  if(answered.end !== null){
+    // show ending
+    const ending = s.endings[answered.end];
+    card.innerHTML = `<h3>${escapeHtml(ending.title)}</h3><p>${escapeHtml(ending.text)}</p>
+      <p class="small">Punkte im Szenario: ${answered.score}</p>`;
+    const btnRestart = document.createElement("button");
+    btnRestart.textContent = "Szenario neu starten";
+    btnRestart.addEventListener("click", ()=>{
+      state.answered[s.id] = { done:false, path:[], score:0, end:null };
+      saveState();
+      render();
+    });
+    card.appendChild(btnRestart);
+    return;
+  }
+
+  const step = s.steps[currentStepIndex];
+  card.innerHTML = `<h3>${escapeHtml(step.title)}</h3><p class="small">Wähle die passendste Option.</p>`;
+
+  const choicesWrap = document.createElement("div");
+  choicesWrap.className = "options";
+
+  step.choices.forEach((ch, idx)=>{
+    const row = document.createElement("div");
+    row.className = "opt";
+    row.style.justifyContent = "space-between";
+    row.innerHTML = `<div><b>${escapeHtml(ch.t)}</b><div class="small">${escapeHtml(ch.feedback)}</div></div>`;
+    const pickBtn = document.createElement("button");
+    pickBtn.textContent = "Wählen";
+    pickBtn.addEventListener("click", ()=>{
+      answered.path.push({ step: currentStepIndex, choice: idx, nextStep: (typeof ch.next === "number" ? ch.next : null) });
+      answered.score += (ch.score || 0);
+
+      // end?
+      if(ch.next === 99 || ch.next === 100){
+        answered.end = ch.next;
+        answered.done = true;
+      } else {
+        // continue to next step index
+      }
+      state.answered[s.id] = answered;
+      saveState();
+      render();
+      btnNext.disabled = !canGoNext();
+    });
+    row.appendChild(pickBtn);
+    choicesWrap.appendChild(row);
+  });
+
+  card.appendChild(choicesWrap);
+
+  const trail = document.createElement("div");
+  trail.className = "meta";
+  trail.style.marginTop = "10px";
+  trail.textContent = `Fortschritt im Szenario: ${answered.path.length}/3 Schritte`;
+  slideEl.appendChild(trail);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+/** =========================
+ *  Navigation
+ *  ========================= */
+btnPrev.addEventListener("click", ()=>{
+  if(state.idx>0){
+    state.idx--;
+    saveState();
+    render();
+  }
+});
+btnNext.addEventListener("click", ()=>{
+  if(state.idx < MODULE.slides.length-1){
+    // guard
+    if(!canGoNext()){
+      openModal(`<h3>Kurzer Stopp</h3><p>Bitte schließe die Interaktion/Übung auf dieser Folie ab, bevor du weitergehst.</p>`);
+      return;
+    }
+    state.idx++;
+    saveState();
+    render();
+  }
+});
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "ArrowRight") btnNext.click();
+  if(e.key === "ArrowLeft") btnPrev.click();
+  if(e.key === "Escape") closeModal();
+});
+
+/** =========================
+ *  Top actions
+ *  ========================= */
+btnGlossary.addEventListener("click", ()=>{
+  const list = MODULE.glossary.map(g=>`<li><b>${escapeHtml(g.term)}:</b> ${escapeHtml(g.def)}</li>`).join("");
+  openModal(`<h3>Glossar</h3><ul>${list}</ul>`);
+});
+btnRules.addEventListener("click", ()=>{
+  const list = MODULE.goldenRules.map(r=>`<li>${escapeHtml(r)}</li>`).join("");
+  openModal(`<h3>Die 7 goldenen Regeln</h3><ul>${list}</ul>`);
+});
+btnReset.addEventListener("click", ()=>{
+  openModal(`<h3>Reset</h3>
+    <p>Willst du deinen Fortschritt wirklich zurücksetzen?</p>
+    <p><button class="btn" id="confirmReset">Ja, zurücksetzen</button></p>`);
+  setTimeout(()=>{
+    const c = document.getElementById("confirmReset");
+    if(c) c.addEventListener("click", ()=>{ closeModal(); resetState(); });
+  }, 0);
+});
+
+/** =========================
+ *  Init
+ *  ========================= */
+render();
+</script>
+</body>
+</html>
